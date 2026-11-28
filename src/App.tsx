@@ -52,7 +52,7 @@ const AppShell = memo(function AppShell() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="font-semibold text-slate-300">AeroGuard AI</span>
+            <span className="font-semibold text-slate-300">Hawa AI</span>
             <span className="text-slate-700" aria-hidden="true">/</span>
             <span>WCAG 2.2 Level AA</span>
             <span className="text-slate-700" aria-hidden="true">/</span>

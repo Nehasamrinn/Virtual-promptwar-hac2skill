@@ -88,7 +88,7 @@ app.use(express.static(distPath));
 app.get('*splat', (_req: Request, res: Response) => {
   res.sendFile(path.join(distPath, 'index.html'), (err) => {
     if (err) {
-      res.status(200).send('AeroGuard AI Backend Running. Build frontend with `npm run build` to serve SPA.');
+      res.status(200).send('Hawa AI Backend Running. Build frontend with `npm run build` to serve SPA.');
     }
   });
 });
@@ -99,7 +99,7 @@ app.use(safeErrorHandler);
 // 7. Server Listener
 if (process.env.NODE_ENV !== 'test') {
   app.listen(PORT, () => {
-    console.log(`[AeroGuard AI] Backend listening on port ${PORT}`);
+    console.log(`[Hawa AI] Backend listening on port ${PORT}`);
   });
 }
 

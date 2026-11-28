@@ -5,7 +5,7 @@
 
 export const TRANSLATIONS: Record<string, Record<string, string>> = {
   en: {
-    appTitle: 'AeroGuard AI',
+    appTitle: 'Hawa AI',
     appSubtitle: 'Urban Air Quality & Smog Public Health Assistant',
     tabDashboard: 'Air Telemetry',
     tabRoutine: 'Routine Optimizer',
@@ -28,7 +28,7 @@ export const TRANSLATIONS: Record<string, Record<string, string>> = {
     pledged: 'Pledged Active',
   },
   hi: {
-    appTitle: 'एरो-गार्ड एआई',
+    appTitle: 'हवा एआई',
     appSubtitle: 'शहरी वायु गुणवत्ता एवं स्मॉग सार्वजनिक स्वास्थ्य सहायक',
     tabDashboard: 'वायु टेलीमेट्री',
     tabRoutine: 'दैनिक रूटीन अनुकूलक',
@@ -51,7 +51,7 @@ export const TRANSLATIONS: Record<string, Record<string, string>> = {
     pledged: 'सक्रिय प्रतिज्ञा',
   },
   ar: {
-    appTitle: 'إيروجارد للذكاء الاصطناعي',
+    appTitle: 'هواء AI',
     appSubtitle: 'مساعد جودة الهواء الحضري والصحة العامة في مواجهة الضباب الدخاني',
     tabDashboard: 'بيانات الهواء',
     tabRoutine: 'جدول الروتين اليومي',
@@ -74,7 +74,7 @@ export const TRANSLATIONS: Record<string, Record<string, string>> = {
     pledged: 'مشارك بالتعهد',
   },
   es: {
-    appTitle: 'AeroGuard AI',
+    appTitle: 'Hawa AI',
     appSubtitle: 'Asistente de Calidad del Aire Urbano y Resiliencia ante el Esmog',
     tabDashboard: 'Telemetría del Aire',
     tabRoutine: 'Optimizador de Rutina',

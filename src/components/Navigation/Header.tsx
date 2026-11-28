@@ -53,7 +53,7 @@ export const Header = memo(function Header() {
 
   return (
     <header
-      aria-label="AeroGuard AI application header"
+      aria-label="Hawa AI application header"
       className="sticky top-0 z-40 bg-[#090B0F]/95 border-b border-white/[0.07]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
@@ -64,7 +64,7 @@ export const Header = memo(function Header() {
           </div>
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="text-sm font-bold text-white tracking-tight truncate">
-              {t.appTitle || 'AeroGuard AI'}
+              {t.appTitle || 'Hawa AI'}
             </span>
             <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 shrink-0">
               <span
