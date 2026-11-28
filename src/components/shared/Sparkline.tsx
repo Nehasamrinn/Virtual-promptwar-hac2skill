@@ -1,6 +1,6 @@
 // ============================================================
 // src/components/shared/Sparkline.tsx
-// Pure native SVG sparkline renderer with gradient area fill & min/max markers
+// Pure native SVG sparkline renderer (Warm Orange Palette)
 // Per EFFICIENCY.md §3 & ACCESSIBILITY.md §3
 // ============================================================
 
@@ -16,7 +16,7 @@ interface SparklineProps {
 
 export const Sparkline = memo(function Sparkline({
   values,
-  color = '#059669',
+  color = '#F57C00',
   width = 160,
   height = 36,
   label = 'Trend sparkline',
@@ -60,14 +60,14 @@ export const Sparkline = memo(function Sparkline({
       >
         <defs>
           <linearGradient id={gradId} x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor={color} stopOpacity="0.20" />
+            <stop offset="0%" stopColor={color} stopOpacity="0.24" />
             <stop offset="100%" stopColor={color} stopOpacity="0.0" />
           </linearGradient>
         </defs>
 
         {/* Subtle min/max reference rails */}
-        <line x1={0} y1={4} x2={width} y2={4} stroke="rgba(15,23,42,0.08)" strokeWidth={1} strokeDasharray="2 3" />
-        <line x1={0} y1={height - 4} x2={width} y2={height - 4} stroke="rgba(15,23,42,0.08)" strokeWidth={1} strokeDasharray="2 3" />
+        <line x1={0} y1={4} x2={width} y2={4} stroke="rgba(191,54,12,0.10)" strokeWidth={1} strokeDasharray="2 3" />
+        <line x1={0} y1={height - 4} x2={width} y2={height - 4} stroke="rgba(191,54,12,0.10)" strokeWidth={1} strokeDasharray="2 3" />
 
         {/* Area fill */}
         <path d={areaPath} fill={`url(#${gradId})`} />

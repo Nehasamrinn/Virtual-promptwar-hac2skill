@@ -1,6 +1,6 @@
 // ============================================================
 // src/components/Dashboard/AirTelemetryDashboard.tsx
-// Hyperlocal AQI telemetry (Light Mode), radial gauge, EPA bar, 3-col met strip
+// Hyperlocal AQI telemetry (Warm Orange Palette), radial gauge, EPA bar & sparklines
 // Per ACCESSIBILITY.md §3 (Twin Representation) & EFFICIENCY.md §3
 // ============================================================
 
@@ -43,16 +43,16 @@ export const AirTelemetryDashboard = memo(function AirTelemetryDashboard() {
   return (
     <section aria-label="Hyperlocal AQI Telemetry Dashboard" className="flex flex-col gap-6 fade-in">
       {/* Top Hero Telemetry Panel */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+      <div className="bg-white border border-[#FDC591]/70 rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(191,54,12,0.04)]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left: Radial AQI Gauge + Primary Readout + EPA Spectrum Bar */}
           <div className="lg:col-span-6 flex flex-col gap-4">
             <div className="flex items-center gap-2 text-xs">
-              <span className="uppercase font-semibold tracking-wider text-slate-400">
+              <span className="uppercase font-semibold tracking-wider text-[#E65100]">
                 Active Sector
               </span>
-              <span className="text-slate-300" aria-hidden="true">/</span>
-              <span className="text-slate-800 font-semibold">{currentZone.zoneName}</span>
+              <span className="text-[#FDC591]" aria-hidden="true">/</span>
+              <span className="text-slate-900 font-semibold">{currentZone.zoneName}</span>
             </div>
 
             <div className="flex items-center gap-5">
@@ -64,7 +64,7 @@ export const AirTelemetryDashboard = memo(function AirTelemetryDashboard() {
                     cy="44"
                     r={ringRadius}
                     fill="none"
-                    stroke="#E2E8F0"
+                    stroke="#FBE9E7"
                     strokeWidth="7"
                   />
                   <circle
@@ -84,7 +84,7 @@ export const AirTelemetryDashboard = memo(function AirTelemetryDashboard() {
                   <h1 className="text-2xl font-mono tabular-nums font-bold text-slate-900 leading-none">
                     {currentZone.aqi}
                   </h1>
-                  <span className="text-[9px] font-mono uppercase tracking-wider text-slate-400 mt-1">
+                  <span className="text-[9px] font-mono uppercase tracking-wider text-[#BF360C] mt-1">
                     US AQI
                   </span>
                 </div>
@@ -103,7 +103,7 @@ export const AirTelemetryDashboard = memo(function AirTelemetryDashboard() {
                 </div>
                 <span className="text-xs text-slate-500 mt-1">
                   Dominant Pollutant:{' '}
-                  <strong className="font-mono text-slate-800 font-semibold">
+                  <strong className="font-mono text-[#BF360C] font-semibold">
                     {currentZone.dominantPollutant}
                   </strong>
                 </span>
@@ -129,7 +129,7 @@ export const AirTelemetryDashboard = memo(function AirTelemetryDashboard() {
                 aria-label={`EPA AQI scale marker at ${currentZone.aqi} out of 500 (${aqiCategory})`}
               >
                 <span
-                  className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-white border-2 border-slate-900 shadow-sm transition-all duration-300"
+                  className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-white border-2 border-[#BF360C] shadow-sm transition-all duration-300"
                   style={{ left: `${aqiPercent}%` }}
                 />
               </div>
@@ -137,12 +137,12 @@ export const AirTelemetryDashboard = memo(function AirTelemetryDashboard() {
           </div>
 
           {/* Right: Flattened 3-Column Meteorological & Inversion Strip */}
-          <div className="lg:col-span-6 bg-slate-50 border border-slate-200 rounded-xl grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+          <div className="lg:col-span-6 bg-[#FBE9E7]/45 border border-[#FDC591]/70 rounded-xl grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#FDC591]/60">
             {/* 1. Temperature & Humidity */}
             <div className="p-4 flex flex-col justify-between gap-2">
-              <div className="flex items-center justify-between text-slate-500">
+              <div className="flex items-center justify-between text-slate-600">
                 <span className="text-[11px] font-semibold uppercase tracking-wider">Thermal / RH</span>
-                <Thermometer className="w-3.5 h-3.5 text-slate-400" strokeWidth={1.5} aria-hidden="true" />
+                <Thermometer className="w-3.5 h-3.5 text-[#E65100]" strokeWidth={1.5} aria-hidden="true" />
               </div>
               <div>
                 <div className="text-xl font-mono tabular-nums font-bold text-slate-900">
@@ -156,9 +156,9 @@ export const AirTelemetryDashboard = memo(function AirTelemetryDashboard() {
 
             {/* 2. Wind Vector */}
             <div className="p-4 flex flex-col justify-between gap-2">
-              <div className="flex items-center justify-between text-slate-500">
+              <div className="flex items-center justify-between text-slate-600">
                 <span className="text-[11px] font-semibold uppercase tracking-wider">Wind Vector</span>
-                <Wind className="w-3.5 h-3.5 text-slate-400" strokeWidth={1.5} aria-hidden="true" />
+                <Wind className="w-3.5 h-3.5 text-[#E65100]" strokeWidth={1.5} aria-hidden="true" />
               </div>
               <div>
                 <div className="text-xl font-mono tabular-nums font-bold text-slate-900">
@@ -173,32 +173,32 @@ export const AirTelemetryDashboard = memo(function AirTelemetryDashboard() {
             {/* 3. Inversion Risk */}
             <div className="p-4 flex flex-col justify-between gap-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
                   Inversion
                 </span>
                 {inversionStatus.isInversion ? (
-                  <AlertTriangle className="w-3.5 h-3.5 text-amber-600" strokeWidth={1.75} aria-hidden="true" />
+                  <AlertTriangle className="w-3.5 h-3.5 text-[#BF360C]" strokeWidth={1.75} aria-hidden="true" />
                 ) : (
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" strokeWidth={1.75} aria-hidden="true" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#F57C00]" strokeWidth={1.75} aria-hidden="true" />
                 )}
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
                   <span
                     className={`w-2 h-2 rounded-full shrink-0 ${
-                      inversionStatus.isInversion ? 'bg-amber-500' : 'bg-emerald-500'
+                      inversionStatus.isInversion ? 'bg-[#BF360C]' : 'bg-[#F57C00]'
                     }`}
                     aria-hidden="true"
                   />
                   <span
                     className={`text-sm font-semibold capitalize ${
-                      inversionStatus.isInversion ? 'text-amber-700' : 'text-emerald-700'
+                      inversionStatus.isInversion ? 'text-[#BF360C]' : 'text-[#E65100]'
                     }`}
                   >
                     {inversionStatus.severity} Risk
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1 leading-snug line-clamp-2">
+                <p className="text-[11px] text-slate-600 mt-1 leading-snug line-clamp-2">
                   {inversionStatus.rationale}
                 </p>
               </div>
@@ -207,26 +207,26 @@ export const AirTelemetryDashboard = memo(function AirTelemetryDashboard() {
         </div>
 
         {/* Compact Scenario-Testing Toolbar */}
-        <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-5 pt-4 border-t border-[#FBE9E7] flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-500 font-medium mr-1">
-              <FlaskConical className="w-3.5 h-3.5 text-slate-400" strokeWidth={1.5} aria-hidden="true" />
+              <FlaskConical className="w-3.5 h-3.5 text-[#E65100]" strokeWidth={1.5} aria-hidden="true" />
               Scenario Testing:
             </span>
             <button
               type="button"
               onClick={simulateSmogSpike}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-50 border border-slate-200 text-slate-700 hover:border-red-300 hover:bg-red-50/70 hover:text-red-700 transition-colors focus:outline-none focus:ring-2 focus:ring-red-500"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#FBE9E7]/70 border border-[#FDC591] text-[#BF360C] hover:bg-[#FDC591]/40 transition-colors focus:outline-none focus:ring-2 focus:ring-[#BF360C]"
             >
-              <Zap className="w-3.5 h-3.5 text-red-500" strokeWidth={1.5} aria-hidden="true" />
+              <Zap className="w-3.5 h-3.5 text-[#BF360C]" strokeWidth={1.5} aria-hidden="true" />
               <span>Simulate Winter Smog Spike (+45 AQI)</span>
             </button>
             <button
               type="button"
               onClick={simulateCleanDispersion}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-50 border border-slate-200 text-slate-700 hover:border-emerald-300 hover:bg-emerald-50/70 hover:text-emerald-700 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#FBE9E7]/70 border border-[#FDC591] text-[#E65100] hover:bg-[#FDC591]/40 transition-colors focus:outline-none focus:ring-2 focus:ring-[#F57C00]"
             >
-              <Wind className="w-3.5 h-3.5 text-emerald-600" strokeWidth={1.5} aria-hidden="true" />
+              <Wind className="w-3.5 h-3.5 text-[#F57C00]" strokeWidth={1.5} aria-hidden="true" />
               <span>Simulate Solar Wind Cleansing (-50 AQI)</span>
             </button>
           </div>
@@ -245,10 +245,10 @@ export const AirTelemetryDashboard = memo(function AirTelemetryDashboard() {
         />
 
         {/* Pollutant Sparklines Panel */}
-        <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+        <div className="lg:col-span-5 bg-white rounded-2xl border border-[#FDC591]/70 p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_1px_2px_rgba(191,54,12,0.04)]">
           <div>
             <h2 className="text-base font-semibold text-slate-900 flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-emerald-600" strokeWidth={1.5} aria-hidden="true" />
+              <TrendingUp className="w-4 h-4 text-[#F57C00]" strokeWidth={1.5} aria-hidden="true" />
               <span>Pollutant Trend Sparklines</span>
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -256,7 +256,7 @@ export const AirTelemetryDashboard = memo(function AirTelemetryDashboard() {
             </p>
           </div>
 
-          <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl bg-slate-50/50">
+          <div className="divide-y divide-[#FDC591]/40 border border-[#FDC591]/60 rounded-xl bg-[#FBE9E7]/25">
             {pollutantBreakdown.map((pollutant) => {
               const isOver = pollutant.current > pollutant.threshold;
               const isCritical = pollutant.status === 'Hazardous' || pollutant.status === 'Critical';
@@ -270,7 +270,7 @@ export const AirTelemetryDashboard = memo(function AirTelemetryDashboard() {
                   <div className="min-w-[96px]">
                     <div className="flex items-baseline gap-1.5">
                       <span className="font-semibold text-xs text-slate-900">{pollutant.type}</span>
-                      <span className="text-[10px] font-mono text-slate-400">{pollutant.unit}</span>
+                      <span className="text-[10px] font-mono text-slate-500">{pollutant.unit}</span>
                     </div>
                     <div className="text-xs font-mono tabular-nums font-medium text-slate-700 mt-0.5">
                       {pollutant.current}{' '}
@@ -281,7 +281,7 @@ export const AirTelemetryDashboard = memo(function AirTelemetryDashboard() {
                   <div className="flex-1 flex justify-center">
                     <Sparkline
                       values={pollutant.history}
-                      color={isOver ? '#DC2626' : '#059669'}
+                      color={isOver ? '#BF360C' : '#F57C00'}
                       width={124}
                       height={30}
                       label={`${pollutant.type} 7-hour trend`}
@@ -292,10 +292,10 @@ export const AirTelemetryDashboard = memo(function AirTelemetryDashboard() {
                     <span
                       className={`inline-block px-2 py-0.5 rounded-md text-[10px] font-mono font-medium border ${
                         isCritical
-                          ? 'bg-red-50 text-red-700 border-red-200'
+                          ? 'bg-[#FBE9E7] text-[#BF360C] border-[#BF360C]/40'
                           : isModerate
-                          ? 'bg-amber-50 text-amber-700 border-amber-200'
-                          : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                          ? 'bg-[#FDC591]/35 text-[#E65100] border-[#FFA951]'
+                          : 'bg-[#FBE9E7]/70 text-[#F57C00] border-[#FDC591]'
                       }`}
                     >
                       {pollutant.status}
@@ -306,10 +306,10 @@ export const AirTelemetryDashboard = memo(function AirTelemetryDashboard() {
             })}
           </div>
 
-          <div className="flex items-start gap-2.5 text-[11px] text-slate-600 bg-slate-50 rounded-xl p-3 border border-slate-200/80">
-            <Lightbulb className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+          <div className="flex items-start gap-2.5 text-[11px] text-slate-700 bg-[#FBE9E7]/50 rounded-xl p-3 border border-[#FDC591]/60">
+            <Lightbulb className="w-3.5 h-3.5 text-[#F57C00] shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
             <span>
-              <strong className="text-slate-800 font-semibold">Winter Smog Insight:</strong> Secondary PM2.5 formation surges when ambient humidity exceeds 75% in the presence of vehicle-emitted NO₂ and sulfur precursors.
+              <strong className="text-[#BF360C] font-semibold">Winter Smog Insight:</strong> Secondary PM2.5 formation surges when ambient humidity exceeds 75% in the presence of vehicle-emitted NO₂ and sulfur precursors.
             </span>
           </div>
         </div>
@@ -318,7 +318,7 @@ export const AirTelemetryDashboard = memo(function AirTelemetryDashboard() {
       {/* Municipal Zone Selector Cards */}
       <div className="flex flex-col gap-3">
         <h2 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
-          <Building2 className="w-4 h-4 text-slate-500" strokeWidth={1.5} aria-hidden="true" />
+          <Building2 className="w-4 h-4 text-[#E65100]" strokeWidth={1.5} aria-hidden="true" />
           <span>Monitored Urban Sectors ({zones.length})</span>
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">

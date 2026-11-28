@@ -1,6 +1,6 @@
 // ============================================================
 // src/components/Routine/RoutineTimeline.tsx
-// Hour-by-hour exposure schedule timeline list (Light Mode)
+// Hour-by-hour exposure schedule timeline list (Warm Orange Palette)
 // ============================================================
 
 import { memo } from 'react';
@@ -17,10 +17,10 @@ export const RoutineTimeline = memo(function RoutineTimeline({
   zoneName,
 }: RoutineTimelineProps) {
   return (
-    <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 flex flex-col gap-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+    <div className="bg-white border border-[#FDC591]/70 rounded-2xl p-5 sm:p-6 flex flex-col gap-4 shadow-[0_1px_2px_rgba(191,54,12,0.04)]">
       <div>
         <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
-          <CalendarClock className="w-4 h-4 text-emerald-600" strokeWidth={1.5} aria-hidden="true" />
+          <CalendarClock className="w-4 h-4 text-[#F57C00]" strokeWidth={1.5} aria-hidden="true" />
           <span>Hour-by-Hour Exposure &amp; Routine Timeline</span>
         </h3>
         <p className="text-xs text-slate-500 mt-0.5">
@@ -28,7 +28,7 @@ export const RoutineTimeline = memo(function RoutineTimeline({
         </p>
       </div>
 
-      <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl bg-slate-50/40">
+      <div className="divide-y divide-[#FDC591]/40 border border-[#FDC591]/60 rounded-xl bg-[#FBE9E7]/20">
         {routinePlan.hourlySchedule.map((slot) => {
           const isOutdoor = slot.recommendation === 'safe-outdoor';
           const isIndoorOnly = slot.recommendation === 'indoor-only';
@@ -36,7 +36,7 @@ export const RoutineTimeline = memo(function RoutineTimeline({
           return (
             <div
               key={slot.hour}
-              className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50 transition-colors"
+              className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#FBE9E7]/45 transition-colors"
             >
               <div className="flex items-center gap-3.5 min-w-[160px]">
                 <span className="text-sm font-mono tabular-nums font-semibold text-slate-900">
@@ -45,10 +45,10 @@ export const RoutineTimeline = memo(function RoutineTimeline({
                 <span
                   className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded-md border ${
                     isIndoorOnly
-                      ? 'bg-red-50 text-red-700 border-red-200'
+                      ? 'bg-[#FBE9E7] text-[#BF360C] border-[#BF360C]/35'
                       : isOutdoor
                       ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                      : 'bg-amber-50 text-amber-700 border-amber-200'
+                      : 'bg-[#FDC591]/35 text-[#E65100] border-[#FFA951]'
                   }`}
                 >
                   {slot.recommendation.replace('-', ' ')}
@@ -69,7 +69,7 @@ export const RoutineTimeline = memo(function RoutineTimeline({
                   <div className="text-slate-400 text-[10px] uppercase tracking-wider">Inversion</div>
                   <div
                     className={`font-mono font-semibold capitalize ${
-                      slot.inversionLikelihood === 'high' ? 'text-red-600' : 'text-emerald-700'
+                      slot.inversionLikelihood === 'high' ? 'text-[#BF360C]' : 'text-[#E65100]'
                     }`}
                   >
                     {slot.inversionLikelihood}

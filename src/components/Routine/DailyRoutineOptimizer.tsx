@@ -1,6 +1,6 @@
 // ============================================================
 // src/components/Routine/DailyRoutineOptimizer.tsx
-// GenAI-powered personalized daily schedule & exposure minimizer (Light Mode)
+// GenAI-powered personalized daily schedule (Warm Orange Palette)
 // Per PROBLEM_ALIGNMENT.md §1.2 & ACCESSIBILITY.md §6
 // ============================================================
 
@@ -47,11 +47,11 @@ export const DailyRoutineOptimizer = memo(function DailyRoutineOptimizer() {
   return (
     <section aria-label="GenAI Daily Routine and Exposure Optimizer" className="flex flex-col gap-6 fade-in">
       {/* Persona Selection Header */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] flex flex-col gap-5">
+      <div className="bg-white border border-[#FDC591]/70 rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(191,54,12,0.04)] flex flex-col gap-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h2 className="text-lg font-semibold text-slate-900 flex items-center gap-2">
-              <Bot className="w-4 h-4 text-emerald-600" strokeWidth={1.5} aria-hidden="true" />
+              <Bot className="w-4 h-4 text-[#F57C00]" strokeWidth={1.5} aria-hidden="true" />
               <span>GenAI Daily Routine &amp; Smog Exposure Optimizer</span>
             </h2>
             <p className="text-xs text-slate-500 mt-1">
@@ -63,7 +63,7 @@ export const DailyRoutineOptimizer = memo(function DailyRoutineOptimizer() {
             type="button"
             onClick={handleGenerate}
             disabled={isLoading}
-            className="px-4 py-2.5 rounded-xl font-semibold text-xs bg-emerald-600 text-white hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-emerald-600 flex items-center justify-center gap-2 shrink-0 shadow-xs"
+            className="px-4 py-2.5 rounded-xl font-semibold text-xs bg-[#F57C00] text-white hover:bg-[#E65100] transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-[#F57C00] flex items-center justify-center gap-2 shrink-0 shadow-xs"
           >
             {isLoading ? (
               <>
@@ -91,27 +91,27 @@ export const DailyRoutineOptimizer = memo(function DailyRoutineOptimizer() {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setActivePersona(p)}
-                  className={`p-3.5 rounded-xl border text-left transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-600 ${
+                  className={`p-3.5 rounded-xl border text-left transition-colors focus:outline-none focus:ring-2 focus:ring-[#F57C00] ${
                     isSelected
-                      ? 'bg-emerald-50/40 border-emerald-500/60 ring-1 ring-emerald-500/20'
-                      : 'bg-slate-50/70 border-slate-200 hover:border-slate-300 text-slate-600'
+                      ? 'bg-[#FBE9E7]/65 border-[#F57C00] ring-1 ring-[#FFA951]/40'
+                      : 'bg-[#FBE9E7]/25 border-[#FDC591]/60 hover:border-[#FFA951] text-slate-600'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className={`font-semibold text-sm ${isSelected ? 'text-slate-900' : 'text-slate-800'}`}>
+                    <span className={`font-semibold text-sm ${isSelected ? 'text-[#BF360C]' : 'text-slate-800'}`}>
                       {p.name}
                     </span>
                     <span
                       className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded-md border shrink-0 ${
                         p.sensitivityLevel === 'high'
-                          ? 'bg-red-50 text-red-700 border-red-200'
-                          : 'bg-amber-50 text-amber-700 border-amber-200'
+                          ? 'bg-[#FBE9E7] text-[#BF360C] border-[#BF360C]/35'
+                          : 'bg-[#FDC591]/35 text-[#E65100] border-[#FFA951]'
                       }`}
                     >
                       {p.sensitivityLevel} Risk
                     </span>
                   </div>
-                  <p className="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-slate-600 mt-1.5 line-clamp-2 leading-relaxed">
                     {p.description}
                   </p>
                 </button>
@@ -125,8 +125,8 @@ export const DailyRoutineOptimizer = memo(function DailyRoutineOptimizer() {
         </div>
 
         {errorMessage && (
-          <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-800 text-xs flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+          <div className="p-3 bg-[#FBE9E7] border border-[#FFA951] rounded-xl text-[#BF360C] text-xs flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 text-[#E65100] shrink-0" strokeWidth={1.5} aria-hidden="true" />
             <span>{errorMessage}</span>
           </div>
         )}
@@ -137,9 +137,9 @@ export const DailyRoutineOptimizer = memo(function DailyRoutineOptimizer() {
         <div className="flex flex-col gap-6 fade-in">
           {/* Key Metric Highlights & Optimal Window */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-white border border-emerald-200 border-l-4 border-l-emerald-600 rounded-2xl p-5 flex flex-col justify-between shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+            <div className="bg-white border border-[#FDC591] border-l-4 border-l-[#F57C00] rounded-2xl p-5 flex flex-col justify-between shadow-[0_1px_2px_rgba(191,54,12,0.04)]">
               <div>
-                <span className="text-[10px] uppercase font-semibold tracking-wider text-emerald-700">
+                <span className="text-[10px] uppercase font-semibold tracking-wider text-[#E65100]">
                   Optimal Outdoor Activity Window
                 </span>
                 <div className="text-2xl font-mono tabular-nums font-bold text-slate-900 mt-1.5">
@@ -151,12 +151,12 @@ export const DailyRoutineOptimizer = memo(function DailyRoutineOptimizer() {
               </p>
             </div>
 
-            <div className="bg-white border border-slate-200/90 rounded-2xl p-5 flex flex-col justify-between shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+            <div className="bg-white border border-[#FDC591]/70 rounded-2xl p-5 flex flex-col justify-between shadow-[0_1px_2px_rgba(191,54,12,0.04)]">
               <div>
                 <span className="text-[10px] uppercase font-semibold tracking-wider text-slate-500">
                   Predicted PM2.5 Inhaled Dose
                 </span>
-                <div className="text-2xl font-mono tabular-nums font-bold text-sky-700 mt-1.5">
+                <div className="text-2xl font-mono tabular-nums font-bold text-[#BF360C] mt-1.5">
                   {routinePlan.totalExposureScore} <span className="text-xs font-normal text-slate-500">µg·h</span>
                 </div>
               </div>
@@ -165,12 +165,12 @@ export const DailyRoutineOptimizer = memo(function DailyRoutineOptimizer() {
               </p>
             </div>
 
-            <div className="bg-white border border-slate-200/90 rounded-2xl p-5 flex flex-col justify-between shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+            <div className="bg-white border border-[#FDC591]/70 rounded-2xl p-5 flex flex-col justify-between shadow-[0_1px_2px_rgba(191,54,12,0.04)]">
               <div>
                 <span className="text-[10px] uppercase font-semibold tracking-wider text-slate-500">
                   Estimated Carbon Abatement
                 </span>
-                <div className="text-2xl font-mono tabular-nums font-bold text-emerald-700 mt-1.5">
+                <div className="text-2xl font-mono tabular-nums font-bold text-[#F57C00] mt-1.5">
                   {routinePlan.carbonOffsetKg} <span className="text-xs font-normal text-slate-500">kg CO₂</span>
                 </div>
               </div>
@@ -186,15 +186,15 @@ export const DailyRoutineOptimizer = memo(function DailyRoutineOptimizer() {
           />
 
           {/* Actionable General Guidance */}
-          <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="bg-white border border-[#FDC591]/70 rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(191,54,12,0.04)]">
             <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2 mb-3">
-              <Lightbulb className="w-4 h-4 text-amber-500" strokeWidth={1.5} aria-hidden="true" />
+              <Lightbulb className="w-4 h-4 text-[#F57C00]" strokeWidth={1.5} aria-hidden="true" />
               <span>Expert Smog Defense Directives</span>
             </h3>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-700">
               {routinePlan.generalAdvice.map((advice, i) => (
-                <li key={i} className="flex items-start gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
-                  <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" strokeWidth={2} aria-hidden="true" />
+                <li key={i} className="flex items-start gap-2.5 bg-[#FBE9E7]/45 p-3 rounded-xl border border-[#FDC591]/60">
+                  <Check className="w-3.5 h-3.5 text-[#E65100] shrink-0 mt-0.5" strokeWidth={2} aria-hidden="true" />
                   <span>{advice}</span>
                 </li>
               ))}

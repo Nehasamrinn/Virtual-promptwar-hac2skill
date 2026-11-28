@@ -1,6 +1,6 @@
 // ============================================================
 // src/components/shared/AlertBanner.tsx
-// Assertive emergency smog notification banner (WCAG role="alert")
+// Assertive emergency smog notification banner (Warm Orange Palette)
 // Per ACCESSIBILITY.md §6 & ARCHITECTURE_PATTERNS.md §2.1
 // ============================================================
 
@@ -33,23 +33,23 @@ export const AlertBanner = memo(function AlertBanner({
             key={alert.id}
             className={`pointer-events-auto p-4 rounded-xl bg-white border shadow-lg transition-colors ${
               isEmergency
-                ? 'border-red-200 border-l-4 border-l-red-600 text-slate-900'
-                : 'border-amber-200 border-l-4 border-l-amber-500 text-slate-900'
+                ? 'border-[#BF360C]/40 border-l-4 border-l-[#BF360C] text-slate-900'
+                : 'border-[#FFA951] border-l-4 border-l-[#F57C00] text-slate-900'
             }`}
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-start gap-2.5">
                 {isEmergency ? (
-                  <AlertOctagon className="w-4 h-4 text-red-600 shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
+                  <AlertOctagon className="w-4 h-4 text-[#BF360C] shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
                 ) : (
-                  <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
+                  <AlertTriangle className="w-4 h-4 text-[#F57C00] shrink-0 mt-0.5" strokeWidth={1.75} aria-hidden="true" />
                 )}
                 <div>
                   <span
                     className={`inline-block text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md border ${
                       isEmergency
-                        ? 'bg-red-50 text-red-700 border-red-200'
-                        : 'bg-amber-50 text-amber-700 border-amber-200'
+                        ? 'bg-[#FBE9E7] text-[#BF360C] border-[#FFA951]'
+                        : 'bg-[#FBE9E7] text-[#E65100] border-[#FDC591]'
                     }`}
                   >
                     {alert.zone}
@@ -63,7 +63,7 @@ export const AlertBanner = memo(function AlertBanner({
                 type="button"
                 onClick={() => onDismiss(alert.id)}
                 aria-label={`Dismiss alert for ${alert.zone}`}
-                className="text-slate-400 hover:text-slate-700 p-1 rounded-md hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                className="text-slate-400 hover:text-[#BF360C] p-1 rounded-md hover:bg-[#FBE9E7] focus:outline-none focus:ring-2 focus:ring-[#F57C00]"
               >
                 <X className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
               </button>

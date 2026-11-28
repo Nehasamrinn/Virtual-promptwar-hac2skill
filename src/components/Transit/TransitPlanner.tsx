@@ -1,6 +1,6 @@
 // ============================================================
 // src/components/Transit/TransitPlanner.tsx
-// Multi-modal route exposure calculator & Dijkstra pathfinder (Light Mode)
+// Multi-modal route exposure calculator & Dijkstra pathfinder (Warm Orange Palette)
 // Per PROBLEM_ALIGNMENT.md §1.3 & CODING_CONVENTIONS.md §4
 // ============================================================
 
@@ -27,10 +27,10 @@ export const TransitPlanner = memo(function TransitPlanner() {
   return (
     <section aria-label="Low-Emission Commute & Transit Planner" className="flex flex-col gap-6 fade-in">
       {/* Route Pathfinder Selector */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] flex flex-col gap-5">
+      <div className="bg-white border border-[#FDC591]/70 rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(191,54,12,0.04)] flex flex-col gap-5">
         <div>
           <h2 className="text-lg font-semibold text-slate-900 flex items-center gap-2">
-            <TrainFront className="w-4 h-4 text-emerald-600" strokeWidth={1.5} aria-hidden="true" />
+            <TrainFront className="w-4 h-4 text-[#F57C00]" strokeWidth={1.5} aria-hidden="true" />
             <span>Low-Exposure Commute &amp; Transit Path Optimizer</span>
           </h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -49,7 +49,7 @@ export const TransitPlanner = memo(function TransitPlanner() {
                 id="origin-select"
                 value={originId}
                 onChange={(e) => setOrigin(e.target.value)}
-                className="w-full appearance-none bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 pr-9 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 cursor-pointer"
+                className="w-full appearance-none bg-[#FBE9E7]/45 border border-[#FDC591] rounded-xl px-3.5 py-2.5 pr-9 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#F57C00] cursor-pointer"
               >
                 {nodes.map((node) => (
                   <option key={node.id} value={node.id}>
@@ -57,7 +57,7 @@ export const TransitPlanner = memo(function TransitPlanner() {
                   </option>
                 ))}
               </select>
-              <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={1.5} aria-hidden="true" />
+              <ChevronDown className="w-4 h-4 text-[#E65100] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={1.5} aria-hidden="true" />
             </div>
           </div>
 
@@ -70,7 +70,7 @@ export const TransitPlanner = memo(function TransitPlanner() {
                 id="destination-select"
                 value={destinationId}
                 onChange={(e) => setDestination(e.target.value)}
-                className="w-full appearance-none bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 pr-9 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 cursor-pointer"
+                className="w-full appearance-none bg-[#FBE9E7]/45 border border-[#FDC591] rounded-xl px-3.5 py-2.5 pr-9 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#F57C00] cursor-pointer"
               >
                 {nodes.map((node) => (
                   <option key={node.id} value={node.id}>
@@ -78,19 +78,19 @@ export const TransitPlanner = memo(function TransitPlanner() {
                   </option>
                 ))}
               </select>
-              <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={1.5} aria-hidden="true" />
+              <ChevronDown className="w-4 h-4 text-[#E65100] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={1.5} aria-hidden="true" />
             </div>
           </div>
         </div>
 
         {/* Lowest Exposure Path Breadcrumbs */}
         {lowestExposureResult && (
-          <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-4 flex flex-col gap-3">
+          <div className="bg-[#FBE9E7]/45 border border-[#FDC591]/70 rounded-xl p-4 flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-mono font-semibold text-emerald-700 uppercase tracking-wider">
+              <span className="text-xs font-mono font-semibold text-[#BF360C] uppercase tracking-wider">
                 Optimal Clean-Air Trajectory (Exposure Cost: {lowestExposureResult.totalExposure})
               </span>
-              <span className="text-xs text-slate-500">
+              <span className="text-xs text-slate-600">
                 Distance: <strong className="font-mono tabular-nums text-slate-900">{routeDistanceKm} km</strong>
               </span>
             </div>
@@ -102,10 +102,10 @@ export const TransitPlanner = memo(function TransitPlanner() {
                     <span
                       className={`px-3 py-1.5 rounded-lg font-medium border flex items-center gap-1.5 ${
                         n.isMetro
-                          ? 'bg-sky-50 text-sky-800 border-sky-200'
+                          ? 'bg-[#FBE9E7] text-[#BF360C] border-[#FFA951]'
                           : n.isCleanCorridor
                           ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                          : 'bg-white text-slate-700 border-slate-200'
+                          : 'bg-white text-slate-700 border-[#FDC591]'
                       }`}
                     >
                       {n.isMetro ? (
@@ -118,7 +118,7 @@ export const TransitPlanner = memo(function TransitPlanner() {
                       <span>{n.name}</span>
                     </span>
                     {idx < pathNodes.length - 1 && (
-                      <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#E65100] shrink-0" strokeWidth={1.5} aria-hidden="true" />
                     )}
                   </li>
                 ))}
@@ -129,15 +129,15 @@ export const TransitPlanner = memo(function TransitPlanner() {
       </div>
 
       {/* Multi-Modal Comparison Table */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 flex flex-col gap-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+      <div className="bg-white border border-[#FDC591]/70 rounded-2xl p-5 sm:p-6 flex flex-col gap-4 shadow-[0_1px_2px_rgba(191,54,12,0.04)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
-              <Scale className="w-4 h-4 text-emerald-600" strokeWidth={1.5} aria-hidden="true" />
+              <Scale className="w-4 h-4 text-[#F57C00]" strokeWidth={1.5} aria-hidden="true" />
               <span>Multi-Modal Exposure &amp; Carbon Comparison</span>
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Evaluated against current ambient air quality in {selectedZone.zoneName} (<span className="font-mono tabular-nums text-slate-700">AQI {selectedZone.aqi}</span>)
+              Evaluated against current ambient air quality in {selectedZone.zoneName} (<span className="font-mono tabular-nums text-[#BF360C]">AQI {selectedZone.aqi}</span>)
             </p>
           </div>
           <span className="text-xs text-slate-500">

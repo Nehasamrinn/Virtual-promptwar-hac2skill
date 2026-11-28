@@ -1,6 +1,6 @@
 // ============================================================
 // src/components/Community/PledgeCard.tsx
-// Community pledge card with participation progress bar (Light Mode)
+// Community pledge card with participation progress bar (Warm Orange Palette)
 // ============================================================
 
 import { memo } from 'react';
@@ -26,10 +26,10 @@ export const PledgeCard = memo(function PledgeCard({
 
   return (
     <div
-      className={`p-5 rounded-xl border flex flex-col justify-between gap-4 transition-colors shadow-[0_1px_2px_rgba(15,23,42,0.03)] ${
+      className={`p-5 rounded-xl border flex flex-col justify-between gap-4 transition-colors shadow-[0_1px_2px_rgba(191,54,12,0.04)] ${
         pledge.userPledged
-          ? 'bg-emerald-50/30 border-emerald-400/70 ring-1 ring-emerald-500/15'
-          : 'bg-white border-slate-200 hover:border-slate-300'
+          ? 'bg-[#FBE9E7]/45 border-[#F57C00] ring-1 ring-[#FFA951]/40'
+          : 'bg-white border-[#FDC591]/70 hover:border-[#FFA951]'
       }`}
     >
       <div>
@@ -38,7 +38,7 @@ export const PledgeCard = memo(function PledgeCard({
             {pledge.title}
           </h4>
           {pledge.userPledged && (
-            <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0 font-semibold">
+            <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-md bg-[#FBE9E7] text-[#BF360C] border border-[#FFA951] shrink-0 font-semibold">
               {pledgedLabel}
             </span>
           )}
@@ -56,12 +56,12 @@ export const PledgeCard = memo(function PledgeCard({
             <strong className="font-mono tabular-nums text-slate-900">{pledge.currentParticipants}</strong>{' '}
             <span className="font-mono tabular-nums">/ {pledge.targetParticipants}</span> households
           </span>
-          <span className="font-mono tabular-nums font-semibold text-emerald-700">{progress}%</span>
+          <span className="font-mono tabular-nums font-semibold text-[#E65100]">{progress}%</span>
         </div>
 
-        <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
+        <div className="w-full h-1.5 bg-[#FBE9E7] rounded-full overflow-hidden border border-[#FDC591]/60">
           <div
-            className="h-full bg-emerald-600 transition-all duration-300"
+            className="h-full bg-[#F57C00] transition-all duration-300"
             style={{ width: `${progress}%` }}
             role="progressbar"
             aria-valuenow={pledge.currentParticipants}
@@ -71,7 +71,7 @@ export const PledgeCard = memo(function PledgeCard({
           />
         </div>
 
-        <div className="flex items-center justify-between pt-3 border-t border-slate-100 mt-1">
+        <div className="flex items-center justify-between pt-3 border-t border-[#FBE9E7] mt-1">
           <span className="text-xs text-slate-500">
             Est. Relief:{' '}
             <strong className="font-mono tabular-nums text-slate-800">
@@ -83,10 +83,10 @@ export const PledgeCard = memo(function PledgeCard({
             type="button"
             onClick={() => onToggle(pledge.id)}
             aria-pressed={pledge.userPledged}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-600 ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#F57C00] ${
               pledge.userPledged
-                ? 'bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200/70'
-                : 'bg-emerald-600 text-white hover:bg-emerald-700'
+                ? 'bg-[#FBE9E7] text-[#BF360C] border border-[#FDC591] hover:bg-[#FDC591]/40'
+                : 'bg-[#F57C00] text-white hover:bg-[#E65100]'
             }`}
           >
             {pledge.userPledged ? 'Cancel Pledge' : pledgeNowLabel}
