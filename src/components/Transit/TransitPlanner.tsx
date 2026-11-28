@@ -5,6 +5,7 @@
 // ============================================================
 
 import { memo } from 'react';
+import { TrainFront, Trees, MapPin, ArrowRight, Scale, ChevronDown } from 'lucide-react';
 import { useExposureRouting } from '@/hooks/useExposureRouting';
 import { useAppContext } from '@/context/AppContext';
 import { TransitComparisonTable } from './TransitComparisonTable';
@@ -26,10 +27,11 @@ export const TransitPlanner = memo(function TransitPlanner() {
   return (
     <section aria-label="Low-Emission Commute & Transit Planner" className="flex flex-col gap-6 fade-in">
       {/* Route Pathfinder Selector */}
-      <div className="bg-slate-900/70 border border-slate-700/50 rounded-3xl p-6 backdrop-blur-md flex flex-col gap-5">
+      <div className="bg-[#11151C] border border-white/[0.07] rounded-2xl p-5 sm:p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] flex flex-col gap-5">
         <div>
-          <h2 className="text-xl font-black text-white flex items-center gap-2">
-            <span aria-hidden="true">🚇</span> Low-Exposure Commute & Transit Path Optimizer
+          <h2 className="text-lg font-semibold text-white flex items-center gap-2">
+            <TrainFront className="w-4 h-4 text-emerald-400" strokeWidth={1.5} aria-hidden="true" />
+            <span>Low-Exposure Commute &amp; Transit Path Optimizer</span>
           </h2>
           <p className="text-xs text-slate-400 mt-1">
             Dijkstra-powered algorithm identifying subterranean and clean-air corridors to bypass surface smog hotspots.
@@ -39,51 +41,57 @@ export const TransitPlanner = memo(function TransitPlanner() {
         {/* Origin / Destination Waypoints */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="origin-select" className="text-xs font-semibold text-slate-300">
+            <label htmlFor="origin-select" className="text-xs font-medium text-slate-300">
               Commute Origin Waypoint:
             </label>
-            <select
-              id="origin-select"
-              value={originId}
-              onChange={(e) => setOrigin(e.target.value)}
-              className="bg-slate-800/80 border border-slate-700/60 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
-            >
-              {nodes.map((node) => (
-                <option key={node.id} value={node.id}>
-                  {node.name} {node.isCleanCorridor ? '(Clean Corridor)' : ''}
-                </option>
-              ))}
-            </select>
+            <div className="relative">
+              <select
+                id="origin-select"
+                value={originId}
+                onChange={(e) => setOrigin(e.target.value)}
+                className="w-full appearance-none bg-[#171C26] border border-white/[0.08] rounded-xl px-3.5 py-2.5 pr-9 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+              >
+                {nodes.map((node) => (
+                  <option key={node.id} value={node.id} className="bg-[#11151C]">
+                    {node.name} {node.isCleanCorridor ? '(Clean Corridor)' : ''}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={1.5} aria-hidden="true" />
+            </div>
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="destination-select" className="text-xs font-semibold text-slate-300">
+            <label htmlFor="destination-select" className="text-xs font-medium text-slate-300">
               Destination Waypoint:
             </label>
-            <select
-              id="destination-select"
-              value={destinationId}
-              onChange={(e) => setDestination(e.target.value)}
-              className="bg-slate-800/80 border border-slate-700/60 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
-            >
-              {nodes.map((node) => (
-                <option key={node.id} value={node.id}>
-                  {node.name}
-                </option>
-              ))}
-            </select>
+            <div className="relative">
+              <select
+                id="destination-select"
+                value={destinationId}
+                onChange={(e) => setDestination(e.target.value)}
+                className="w-full appearance-none bg-[#171C26] border border-white/[0.08] rounded-xl px-3.5 py-2.5 pr-9 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+              >
+                {nodes.map((node) => (
+                  <option key={node.id} value={node.id} className="bg-[#11151C]">
+                    {node.name}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={1.5} aria-hidden="true" />
+            </div>
           </div>
         </div>
 
         {/* Lowest Exposure Path Breadcrumbs */}
         {lowestExposureResult && (
-          <div className="bg-slate-800/40 border border-slate-700/40 rounded-2xl p-4 flex flex-col gap-3">
+          <div className="bg-[#090B0F]/60 border border-white/[0.06] rounded-xl p-4 flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
-                Optimal Clean-Air Trajectory (Dijkstra Min-Exposure Cost: {lowestExposureResult.totalExposure})
+              <span className="text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
+                Optimal Clean-Air Trajectory (Exposure Cost: {lowestExposureResult.totalExposure})
               </span>
-              <span className="text-xs text-slate-300 font-medium">
-                Distance: <strong className="text-white">{routeDistanceKm} km</strong>
+              <span className="text-xs text-slate-400">
+                Distance: <strong className="font-mono tabular-nums text-white">{routeDistanceKm} km</strong>
               </span>
             </div>
 
@@ -92,19 +100,25 @@ export const TransitPlanner = memo(function TransitPlanner() {
                 {pathNodes.map((n, idx) => (
                   <li key={n.id} className="flex items-center gap-2">
                     <span
-                      className={`px-3 py-1.5 rounded-xl font-semibold border flex items-center gap-1.5 ${
+                      className={`px-3 py-1.5 rounded-lg font-medium border flex items-center gap-1.5 ${
                         n.isMetro
-                          ? 'bg-sky-950/80 text-sky-300 border-sky-500/50'
+                          ? 'bg-sky-500/10 text-sky-300 border-sky-500/25'
                           : n.isCleanCorridor
-                          ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/50'
-                          : 'bg-slate-800 text-slate-300 border-slate-700'
+                          ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25'
+                          : 'bg-[#171C26] text-slate-200 border-white/[0.08]'
                       }`}
                     >
-                      <span>{n.isMetro ? '🚇' : n.isCleanCorridor ? '🌲' : '📍'}</span>
+                      {n.isMetro ? (
+                        <TrainFront className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                      ) : n.isCleanCorridor ? (
+                        <Trees className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                      ) : (
+                        <MapPin className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                      )}
                       <span>{n.name}</span>
                     </span>
                     {idx < pathNodes.length - 1 && (
-                      <span className="text-slate-500 font-bold" aria-hidden="true">➔</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-slate-600 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                     )}
                   </li>
                 ))}
@@ -115,18 +129,19 @@ export const TransitPlanner = memo(function TransitPlanner() {
       </div>
 
       {/* Multi-Modal Comparison Table */}
-      <div className="bg-slate-900/60 border border-slate-700/50 rounded-3xl p-6 flex flex-col gap-4">
+      <div className="bg-[#11151C] border border-white/[0.07] rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h3 className="text-lg font-bold text-white flex items-center gap-2">
-              <span aria-hidden="true">⚖️</span> Multi-Modal Exposure & Carbon Comparison
+            <h3 className="text-base font-semibold text-white flex items-center gap-2">
+              <Scale className="w-4 h-4 text-emerald-400" strokeWidth={1.5} aria-hidden="true" />
+              <span>Multi-Modal Exposure &amp; Carbon Comparison</span>
             </h3>
             <p className="text-xs text-slate-400 mt-0.5">
-              Evaluated against current ambient air quality in {selectedZone.zoneName} (AQI {selectedZone.aqi})
+              Evaluated against current ambient air quality in {selectedZone.zoneName} (<span className="font-mono tabular-nums">AQI {selectedZone.aqi}</span>)
             </p>
           </div>
           <span className="text-xs text-slate-400">
-            Trip Length: <strong className="text-slate-200">{routeDistanceKm} km</strong>
+            Trip Length: <strong className="font-mono tabular-nums text-slate-200">{routeDistanceKm} km</strong>
           </span>
         </div>
 

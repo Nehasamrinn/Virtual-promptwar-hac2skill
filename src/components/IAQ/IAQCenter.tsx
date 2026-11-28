@@ -5,6 +5,7 @@
 // ============================================================
 
 import { memo, useState, useMemo, useCallback } from 'react';
+import { Wind, CheckCircle2, AlertTriangle, Wrench } from 'lucide-react';
 import { useAppContext } from '@/context/AppContext';
 import {
   calculateRoomVolume,
@@ -64,10 +65,11 @@ export const IAQCenter = memo(function IAQCenter() {
   return (
     <section aria-label="Indoor Air Quality and Low-Cost Hack Center" className="flex flex-col gap-6 fade-in">
       {/* CADR Calculator & Room Profile */}
-      <div className="bg-slate-900/70 border border-slate-700/50 rounded-3xl p-6 backdrop-blur-md flex flex-col gap-5">
+      <div className="bg-[#11151C] border border-white/[0.07] rounded-2xl p-5 sm:p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] flex flex-col gap-5">
         <div>
-          <h2 className="text-xl font-black text-white flex items-center gap-2">
-            <span aria-hidden="true">💨</span> Room CADR & Indoor Air Quality (IAQ) Calculator
+          <h2 className="text-lg font-semibold text-white flex items-center gap-2">
+            <Wind className="w-4 h-4 text-emerald-400" strokeWidth={1.5} aria-hidden="true" />
+            <span>Room CADR &amp; Indoor Air Quality (IAQ) Calculator</span>
           </h2>
           <p className="text-xs text-slate-400 mt-1">
             Calculate Clean Air Delivery Rate (CADR) requirements, air changes per hour (ACH), and purification duration.
@@ -84,10 +86,10 @@ export const IAQCenter = memo(function IAQCenter() {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setSelectedRoomId(room.roomId)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
                   isSelected
-                    ? 'bg-emerald-600 text-white shadow-md shadow-emerald-950/40'
-                    : 'bg-slate-800 text-slate-300 hover:bg-slate-700/70'
+                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
+                    : 'bg-[#171C26] text-slate-300 border-white/[0.07] hover:border-white/[0.15] hover:text-white'
                 }`}
               >
                 {room.roomName}
@@ -98,11 +100,11 @@ export const IAQCenter = memo(function IAQCenter() {
 
         {/* Room Parameters & Live Form */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-5 bg-slate-800/40 border border-slate-700/50 rounded-2xl p-4 flex flex-col gap-4">
+          <div className="lg:col-span-5 bg-[#090B0F]/60 border border-white/[0.06] rounded-xl p-4 flex flex-col gap-4">
             <div>
-              <div className="flex justify-between text-xs font-semibold text-slate-300">
+              <div className="flex justify-between text-xs font-medium text-slate-300">
                 <label htmlFor="room-area-range">Floor Area:</label>
-                <span className="text-emerald-400 font-bold">{activeRoom.areaSqMeters} m²</span>
+                <span className="font-mono tabular-nums text-emerald-400 font-semibold">{activeRoom.areaSqMeters} m²</span>
               </div>
               <input
                 id="room-area-range"
@@ -117,9 +119,9 @@ export const IAQCenter = memo(function IAQCenter() {
             </div>
 
             <div>
-              <div className="flex justify-between text-xs font-semibold text-slate-300">
+              <div className="flex justify-between text-xs font-medium text-slate-300">
                 <label htmlFor="room-cadr-range">Purifier Clean Air Delivery Rate (CADR):</label>
-                <span className="text-emerald-400 font-bold">{activeRoom.purifierCadrM3H} m³/h</span>
+                <span className="font-mono tabular-nums text-emerald-400 font-semibold">{activeRoom.purifierCadrM3H} m³/h</span>
               </div>
               <input
                 id="room-cadr-range"
@@ -135,56 +137,62 @@ export const IAQCenter = memo(function IAQCenter() {
           </div>
 
           {/* Diagnostic Metrics Display */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="bg-slate-800/60 border border-slate-700/50 rounded-2xl p-4 flex flex-col justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 bg-[#171C26]/70 border border-white/[0.07] rounded-xl divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
+            <div className="p-4 flex flex-col justify-between">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                 Target CADR (4 ACH)
               </span>
-              <div className="text-2xl font-black text-white mt-2">
+              <div className="text-2xl font-mono tabular-nums font-bold text-white mt-2">
                 {requiredCadrM3H} <span className="text-xs font-normal text-slate-400">m³/h</span>
               </div>
-              <p className="text-[11px] text-slate-400 mt-2">
-                Volume: {roomVolumeM3} m³ ({activeRoom.ceilingHeightMeters}m ceiling).
+              <p className="text-[11px] font-mono tabular-nums text-slate-400 mt-2">
+                Vol: {roomVolumeM3} m³ ({activeRoom.ceilingHeightMeters}m)
               </p>
             </div>
 
-            <div className="bg-slate-800/60 border border-slate-700/50 rounded-2xl p-4 flex flex-col justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <div className="p-4 flex flex-col justify-between">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                 Effective Air Changes
               </span>
-              <div className="text-2xl font-black text-emerald-400 mt-2">
+              <div className="text-2xl font-mono tabular-nums font-bold text-emerald-400 mt-2">
                 {effectiveAch} <span className="text-xs font-normal text-slate-400">ACH</span>
               </div>
-              <p className="text-[11px] text-slate-400 mt-2">
-                {effectiveAch >= 4
-                  ? '✅ Meets hospital-grade clean room target.'
-                  : '⚠️ Sub-optimal air recycling rate.'}
+              <p className="text-[11px] text-slate-400 mt-2 flex items-center gap-1.5">
+                {effectiveAch >= 4 ? (
+                  <>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                    <span>Meets 4 ACH target</span>
+                  </>
+                ) : (
+                  <>
+                    <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                    <span>Sub-optimal rate</span>
+                  </>
+                )}
               </p>
             </div>
 
-            <div className="bg-slate-800/60 border border-slate-700/50 rounded-2xl p-4 flex flex-col justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <div className="p-4 flex flex-col justify-between">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                 80% Clean Time
               </span>
-              <div className="text-2xl font-black text-sky-400 mt-2">
-                {purificationTimeMins > 120 ? 'No Purifier' : `${purificationTimeMins} mins`}
+              <div className="text-2xl font-mono tabular-nums font-bold text-sky-400 mt-2">
+                {purificationTimeMins > 120 ? 'None' : `${purificationTimeMins}m`}
               </div>
               <p className="text-[11px] text-slate-400 mt-2">
-                Time required to filter out airborne ambient particles.
+                Time to filter airborne particles.
               </p>
             </div>
           </div>
         </div>
 
         {cadrDeficit > 0 && (
-          <div className="bg-amber-950/40 border border-amber-500/50 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-amber-200">
-            <div className="flex items-center gap-2">
-              <span className="text-lg" aria-hidden="true">🛠️</span>
-              <div>
-                <strong>CADR Deficit Detected:</strong> Your current setup is short by{' '}
-                <strong className="text-white">{cadrDeficit} m³/h</strong>.
-                Build a low-cost DIY Corsi-Rosenthal Box to achieve full 4 ACH protection!
-              </div>
+          <div className="bg-amber-500/10 border border-amber-500/25 rounded-xl p-3.5 flex items-center gap-3 text-xs text-amber-200">
+            <Wrench className="w-4 h-4 text-amber-400 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+            <div>
+              <strong className="font-semibold text-amber-300">CADR Deficit Detected:</strong> Your current setup is short by{' '}
+              <strong className="font-mono tabular-nums text-white">{cadrDeficit} m³/h</strong>.
+              Build a low-cost DIY Corsi-Rosenthal Box to achieve full 4 ACH protection.
             </div>
           </div>
         )}

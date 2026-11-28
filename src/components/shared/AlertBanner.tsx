@@ -5,6 +5,7 @@
 // ============================================================
 
 import { memo } from 'react';
+import { AlertOctagon, AlertTriangle, X } from 'lucide-react';
 import type { CommunityAlert } from '@/types';
 
 interface AlertBannerProps {
@@ -23,45 +24,56 @@ export const AlertBanner = memo(function AlertBanner({
       role="alert"
       aria-live="assertive"
       aria-atomic="false"
-      className="fixed top-18 right-4 left-4 md:left-auto md:w-96 z-50 flex flex-col gap-2 pointer-events-none"
+      className="fixed top-28 right-4 left-4 md:left-auto md:w-96 z-50 flex flex-col gap-2 pointer-events-none"
     >
-      {alerts.slice(0, 2).map((alert) => (
-        <div
-          key={alert.id}
-          className={`pointer-events-auto p-4 rounded-2xl border shadow-2xl backdrop-blur-md transition-all ${
-            alert.severity === 'emergency'
-              ? 'bg-red-950/90 border-red-500/80 text-red-100 shadow-red-950/50'
-              : 'bg-amber-950/90 border-amber-500/80 text-amber-100 shadow-amber-950/50'
-          }`}
-        >
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <span className="text-lg animate-pulse" aria-hidden="true">
-                {alert.severity === 'emergency' ? '🚨' : '⚠️'}
-              </span>
-              <div>
-                <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-red-900/60 border border-red-500/50">
-                  {alert.zone}
-                </span>
-                <h4 className="font-bold text-sm text-white mt-1 leading-snug">
-                  {alert.headline}
-                </h4>
+      {alerts.slice(0, 2).map((alert) => {
+        const isEmergency = alert.severity === 'emergency';
+        return (
+          <div
+            key={alert.id}
+            className={`pointer-events-auto p-4 rounded-xl bg-[#11151C] border shadow-xl transition-colors ${
+              isEmergency
+                ? 'border-red-500/40 border-l-2 border-l-red-500 text-slate-100'
+                : 'border-amber-500/40 border-l-2 border-l-amber-500 text-slate-100'
+            }`}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-start gap-2.5">
+                {isEmergency ? (
+                  <AlertOctagon className="w-4 h-4 text-red-400 shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+                ) : (
+                  <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+                )}
+                <div>
+                  <span
+                    className={`inline-block text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md border ${
+                      isEmergency
+                        ? 'bg-red-500/10 text-red-300 border-red-500/25'
+                        : 'bg-amber-500/10 text-amber-300 border-amber-500/25'
+                    }`}
+                  >
+                    {alert.zone}
+                  </span>
+                  <h4 className="font-semibold text-sm text-white mt-1.5 leading-snug">
+                    {alert.headline}
+                  </h4>
+                </div>
               </div>
+              <button
+                type="button"
+                onClick={() => onDismiss(alert.id)}
+                aria-label={`Dismiss alert for ${alert.zone}`}
+                className="text-slate-400 hover:text-white p-1 rounded-md hover:bg-white/[0.06] focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              >
+                <X className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => onDismiss(alert.id)}
-              aria-label={`Dismiss alert for ${alert.zone}`}
-              className="text-slate-400 hover:text-white p-1 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400"
-            >
-              ✕
-            </button>
+            <p className="text-xs text-slate-400 mt-2 leading-relaxed pl-6">
+              {alert.instructions}
+            </p>
           </div>
-          <p className="text-xs text-slate-200 mt-2 leading-relaxed">
-            {alert.instructions}
-          </p>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 });

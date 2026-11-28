@@ -1,6 +1,6 @@
 // ============================================================
 // src/components/Transit/TransitComparisonTable.tsx
-// Multi-modal transit comparison table with health risk indicators
+// Multi-modal transit comparison table with sticky header & right-aligned metrics
 // ============================================================
 
 import { memo } from 'react';
@@ -14,37 +14,47 @@ export const TransitComparisonTable = memo(function TransitComparisonTable({
   modalComparisons,
 }: TransitComparisonTableProps) {
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto rounded-xl border border-white/[0.06] bg-[#090B0F]/40">
       <table className="w-full text-left text-xs text-slate-200 border-collapse">
         <caption className="sr-only">
           Comparison of transit modes by duration, PM2.5 exposure dose, carbon emissions, and health risk
         </caption>
-        <thead>
-          <tr className="border-b border-slate-700/60 text-slate-400 uppercase text-[10px] tracking-wider">
-            <th scope="col" className="py-3 px-3">Transit Mode</th>
-            <th scope="col" className="py-3 px-3">Duration</th>
-            <th scope="col" className="py-3 px-3">PM2.5 Inhaled Dose</th>
-            <th scope="col" className="py-3 px-3">CO₂ Footprint</th>
-            <th scope="col" className="py-3 px-3">Health Risk</th>
-            <th scope="col" className="py-3 px-3">Clinical Advisory</th>
+        <thead className="sticky top-0 bg-[#171C26]/90 border-b border-white/[0.08]">
+          <tr className="text-slate-400 uppercase text-[10px] tracking-wider">
+            <th scope="col" className="py-3 px-4 font-semibold">Transit Mode</th>
+            <th scope="col" className="py-3 px-4 text-right font-semibold">Duration</th>
+            <th scope="col" className="py-3 px-4 text-right font-semibold">PM2.5 Dose</th>
+            <th scope="col" className="py-3 px-4 text-right font-semibold">CO₂ Footprint</th>
+            <th scope="col" className="py-3 px-4 font-semibold">Health Risk</th>
+            <th scope="col" className="py-3 px-4 font-semibold">Clinical Advisory</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-800/60">
+        <tbody className="divide-y divide-white/[0.06]">
           {modalComparisons.map((item) => (
             <tr
               key={item.mode}
-              className={`hover:bg-slate-800/30 transition-colors ${
-                item.isRecommended ? 'bg-emerald-950/20 font-semibold' : ''
+              className={`hover:bg-white/[0.03] transition-colors ${
+                item.isRecommended ? 'bg-emerald-500/[0.05]' : ''
               }`}
             >
-              <td className="py-3.5 px-3 flex items-center gap-2">
-                {item.isRecommended && (
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" title="Recommended Option" aria-hidden="true" />
-                )}
-                <span className="text-white">{item.modeLabel}</span>
+              <td className="py-3.5 px-4">
+                <div className="flex items-center gap-2">
+                  {item.isRecommended && (
+                    <span
+                      className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"
+                      title="Recommended Option"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className={`font-medium ${item.isRecommended ? 'text-white' : 'text-slate-200'}`}>
+                    {item.modeLabel}
+                  </span>
+                </div>
               </td>
-              <td className="py-3.5 px-3 whitespace-nowrap">{item.durationMinutes} mins</td>
-              <td className="py-3.5 px-3 font-mono font-bold">
+              <td className="py-3.5 px-4 text-right font-mono tabular-nums whitespace-nowrap text-slate-300">
+                {item.durationMinutes} min
+              </td>
+              <td className="py-3.5 px-4 text-right font-mono tabular-nums font-semibold whitespace-nowrap">
                 <span
                   className={
                     item.pm25ExposureDoseUg > 40
@@ -57,23 +67,25 @@ export const TransitComparisonTable = memo(function TransitComparisonTable({
                   {item.pm25ExposureDoseUg} µg
                 </span>
               </td>
-              <td className="py-3.5 px-3 whitespace-nowrap">{item.co2EmissionsKg} kg</td>
-              <td className="py-3.5 px-3">
+              <td className="py-3.5 px-4 text-right font-mono tabular-nums whitespace-nowrap text-slate-300">
+                {item.co2EmissionsKg} kg
+              </td>
+              <td className="py-3.5 px-4">
                 <span
-                  className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                  className={`inline-block px-2 py-0.5 rounded-md text-[10px] font-mono uppercase border ${
                     item.healthRiskRating === 'severe'
-                      ? 'bg-red-950 text-red-400 border border-red-500/40'
+                      ? 'bg-red-500/10 text-red-400 border-red-500/25'
                       : item.healthRiskRating === 'moderate'
-                      ? 'bg-amber-950 text-amber-400 border border-amber-500/40'
+                      ? 'bg-amber-500/10 text-amber-400 border-amber-500/25'
                       : item.healthRiskRating === 'low'
-                      ? 'bg-sky-950 text-sky-400 border border-sky-500/40'
-                      : 'bg-emerald-950 text-emerald-400 border border-emerald-500/40'
+                      ? 'bg-sky-500/10 text-sky-400 border-sky-500/25'
+                      : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25'
                   }`}
                 >
                   {item.healthRiskRating}
                 </span>
               </td>
-              <td className="py-3.5 px-3 text-slate-300 max-w-xs">{item.advisory}</td>
+              <td className="py-3.5 px-4 text-slate-400 max-w-xs">{item.advisory}</td>
             </tr>
           ))}
         </tbody>

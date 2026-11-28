@@ -4,6 +4,7 @@
 // ============================================================
 
 import { memo } from 'react';
+import { CalendarClock } from 'lucide-react';
 import type { DailyRoutinePlan } from '@/types';
 
 interface RoutineTimelineProps {
@@ -16,17 +17,18 @@ export const RoutineTimeline = memo(function RoutineTimeline({
   zoneName,
 }: RoutineTimelineProps) {
   return (
-    <div className="bg-slate-900/60 border border-slate-700/50 rounded-3xl p-6 flex flex-col gap-4">
+    <div className="bg-[#11151C] border border-white/[0.07] rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
       <div>
-        <h3 className="text-lg font-bold text-white flex items-center gap-2">
-          <span aria-hidden="true">📅</span> Hour-by-Hour Exposure & Routine Timeline
+        <h3 className="text-base font-semibold text-white flex items-center gap-2">
+          <CalendarClock className="w-4 h-4 text-emerald-400" strokeWidth={1.5} aria-hidden="true" />
+          <span>Hour-by-Hour Exposure &amp; Routine Timeline</span>
         </h3>
         <p className="text-xs text-slate-400 mt-0.5">
           Tailored for {routinePlan.persona} in {zoneName}
         </p>
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div className="divide-y divide-white/[0.06] border border-white/[0.06] rounded-xl bg-[#090B0F]/40">
         {routinePlan.hourlySchedule.map((slot) => {
           const isOutdoor = slot.recommendation === 'safe-outdoor';
           const isIndoorOnly = slot.recommendation === 'indoor-only';
@@ -34,25 +36,19 @@ export const RoutineTimeline = memo(function RoutineTimeline({
           return (
             <div
               key={slot.hour}
-              className={`p-4 rounded-2xl border transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 ${
-                isIndoorOnly
-                  ? 'bg-red-950/20 border-red-500/30'
-                  : isOutdoor
-                  ? 'bg-emerald-950/20 border-emerald-500/40'
-                  : 'bg-slate-800/40 border-slate-700/50'
-              }`}
+              className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors"
             >
-              <div className="flex items-center gap-4 min-w-[130px]">
-                <span className="text-base font-black text-white font-mono">
+              <div className="flex items-center gap-3.5 min-w-[160px]">
+                <span className="text-sm font-mono tabular-nums font-semibold text-white">
                   {slot.timeLabel}
                 </span>
                 <span
-                  className={`text-[10px] font-black uppercase px-2.5 py-1 rounded-full ${
+                  className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded-md border ${
                     isIndoorOnly
-                      ? 'bg-red-900 text-red-200 border border-red-500/40'
+                      ? 'bg-red-500/10 text-red-300 border-red-500/25'
                       : isOutdoor
-                      ? 'bg-emerald-900 text-emerald-200 border border-emerald-500/40'
-                      : 'bg-amber-900 text-amber-200 border border-amber-500/40'
+                      ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25'
+                      : 'bg-amber-500/10 text-amber-300 border-amber-500/25'
                   }`}
                 >
                   {slot.recommendation.replace('-', ' ')}
@@ -60,19 +56,19 @@ export const RoutineTimeline = memo(function RoutineTimeline({
               </div>
 
               <div className="flex-1">
-                <h4 className="font-bold text-white text-sm">{slot.activity}</h4>
-                <p className="text-xs text-slate-300 mt-0.5">{slot.healthImpactNotes}</p>
+                <h4 className="font-medium text-white text-sm">{slot.activity}</h4>
+                <p className="text-xs text-slate-400 mt-0.5">{slot.healthImpactNotes}</p>
               </div>
 
-              <div className="flex items-center gap-4 text-xs min-w-[170px] justify-end">
+              <div className="flex items-center gap-5 text-xs min-w-[170px] justify-end">
                 <div className="text-right">
-                  <div className="text-slate-400 text-[10px]">Predicted AQI</div>
-                  <div className="font-bold text-white">{slot.predictedAQI}</div>
+                  <div className="text-slate-500 text-[10px] uppercase tracking-wider">Pred. AQI</div>
+                  <div className="font-mono tabular-nums font-semibold text-white">{slot.predictedAQI}</div>
                 </div>
                 <div className="text-right">
-                  <div className="text-slate-400 text-[10px]">Inversion Risk</div>
+                  <div className="text-slate-500 text-[10px] uppercase tracking-wider">Inversion</div>
                   <div
-                    className={`font-bold capitalize ${
+                    className={`font-mono font-semibold capitalize ${
                       slot.inversionLikelihood === 'high' ? 'text-red-400' : 'text-emerald-400'
                     }`}
                   >

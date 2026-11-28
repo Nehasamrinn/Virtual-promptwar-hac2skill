@@ -5,6 +5,7 @@
 // ============================================================
 
 import { memo, useState, useCallback } from 'react';
+import { Bot, Sparkles, AlertTriangle, Lightbulb, Check, Loader2 } from 'lucide-react';
 import { useAppContext } from '@/context/AppContext';
 import { apiService } from '@/services/apiService';
 import type { PersonaProfile } from '@/types';
@@ -46,11 +47,12 @@ export const DailyRoutineOptimizer = memo(function DailyRoutineOptimizer() {
   return (
     <section aria-label="GenAI Daily Routine and Exposure Optimizer" className="flex flex-col gap-6 fade-in">
       {/* Persona Selection Header */}
-      <div className="bg-slate-900/70 border border-slate-700/50 rounded-3xl p-6 backdrop-blur-md flex flex-col gap-5">
+      <div className="bg-[#11151C] border border-white/[0.07] rounded-2xl p-5 sm:p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] flex flex-col gap-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h2 className="text-xl font-black text-white flex items-center gap-2">
-              <span aria-hidden="true">🤖</span> GenAI Daily Routine & Smog Exposure Optimizer
+            <h2 className="text-lg font-semibold text-white flex items-center gap-2">
+              <Bot className="w-4 h-4 text-emerald-400" strokeWidth={1.5} aria-hidden="true" />
+              <span>GenAI Daily Routine &amp; Smog Exposure Optimizer</span>
             </h2>
             <p className="text-xs text-slate-400 mt-1">
               Select your family or lifestyle vulnerability profile to generate hour-by-hour exposure mitigation routines.
@@ -61,16 +63,16 @@ export const DailyRoutineOptimizer = memo(function DailyRoutineOptimizer() {
             type="button"
             onClick={handleGenerate}
             disabled={isLoading}
-            className="px-6 py-3 rounded-2xl font-bold text-sm bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:from-emerald-500 hover:to-teal-500 transition-all shadow-lg shadow-emerald-950/50 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-emerald-500 flex items-center justify-center gap-2"
+            className="px-4 py-2.5 rounded-xl font-semibold text-xs bg-emerald-600 text-white hover:bg-emerald-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-emerald-500 flex items-center justify-center gap-2 shrink-0"
           >
             {isLoading ? (
               <>
-                <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" aria-hidden="true" />
+                <Loader2 className="w-3.5 h-3.5 animate-spin" strokeWidth={1.5} aria-hidden="true" />
                 <span>Optimizing with Gemini AI…</span>
               </>
             ) : (
               <>
-                <span aria-hidden="true">✨</span>
+                <Sparkles className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
                 <span>Generate Smart Schedule</span>
               </>
             )}
@@ -78,8 +80,8 @@ export const DailyRoutineOptimizer = memo(function DailyRoutineOptimizer() {
         </div>
 
         {/* Persona Selector Chips */}
-        <fieldset className="flex flex-col gap-2">
-          <legend className="text-xs font-semibold text-slate-300">Target Family & Commuter Persona:</legend>
+        <fieldset className="flex flex-col gap-2.5">
+          <legend className="text-xs font-medium text-slate-400">Target Family &amp; Commuter Persona</legend>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {personas.map((p: PersonaProfile) => {
               const isSelected = p.id === activePersona.id;
@@ -89,27 +91,27 @@ export const DailyRoutineOptimizer = memo(function DailyRoutineOptimizer() {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setActivePersona(p)}
-                  className={`p-3.5 rounded-2xl border text-left transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
+                  className={`p-3.5 rounded-xl border text-left transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
                     isSelected
-                      ? 'bg-slate-800/90 border-emerald-500 shadow-md shadow-emerald-950/40 ring-1 ring-emerald-500/50'
-                      : 'bg-slate-800/30 border-slate-700/50 hover:border-slate-600 text-slate-400'
+                      ? 'bg-[#171C26] border-emerald-500/45 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]'
+                      : 'bg-[#090B0F]/50 border-white/[0.07] hover:border-white/[0.13] text-slate-400'
                   }`}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className={`font-bold text-sm ${isSelected ? 'text-white' : 'text-slate-300'}`}>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={`font-semibold text-sm ${isSelected ? 'text-white' : 'text-slate-300'}`}>
                       {p.name}
                     </span>
                     <span
-                      className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${
+                      className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded-md border shrink-0 ${
                         p.sensitivityLevel === 'high'
-                          ? 'bg-red-950 text-red-400 border border-red-500/40'
-                          : 'bg-amber-950 text-amber-400 border border-amber-500/40'
+                          ? 'bg-red-500/10 text-red-400 border-red-500/25'
+                          : 'bg-amber-500/10 text-amber-400 border-amber-500/25'
                       }`}
                     >
                       {p.sensitivityLevel} Risk
                     </span>
                   </div>
-                  <p className="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">
                     {p.description}
                   </p>
                 </button>
@@ -123,8 +125,8 @@ export const DailyRoutineOptimizer = memo(function DailyRoutineOptimizer() {
         </div>
 
         {errorMessage && (
-          <div className="p-3 bg-amber-950/40 border border-amber-500/50 rounded-xl text-amber-200 text-xs flex items-center gap-2">
-            <span aria-hidden="true">⚠️</span>
+          <div className="p-3 bg-amber-500/10 border border-amber-500/25 rounded-xl text-amber-200 text-xs flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" strokeWidth={1.5} aria-hidden="true" />
             <span>{errorMessage}</span>
           </div>
         )}
@@ -135,44 +137,44 @@ export const DailyRoutineOptimizer = memo(function DailyRoutineOptimizer() {
         <div className="flex flex-col gap-6 fade-in">
           {/* Key Metric Highlights & Optimal Window */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-emerald-950/40 border border-emerald-500/50 rounded-2xl p-5 flex flex-col justify-between">
+            <div className="bg-[#11151C] border border-emerald-500/30 rounded-2xl p-5 flex flex-col justify-between">
               <div>
-                <span className="text-[10px] uppercase font-bold tracking-wider text-emerald-400">
+                <span className="text-[10px] uppercase font-semibold tracking-wider text-emerald-400">
                   Optimal Outdoor Activity Window
                 </span>
-                <div className="text-2xl font-black text-white mt-1">
+                <div className="text-2xl font-mono tabular-nums font-bold text-white mt-1.5">
                   {routinePlan.optimalOutdoorWindow.startHour}:00 – {routinePlan.optimalOutdoorWindow.endHour}:00
                 </div>
               </div>
-              <p className="text-xs text-emerald-200 mt-2 leading-relaxed">
+              <p className="text-xs text-slate-300 mt-2.5 leading-relaxed">
                 {routinePlan.optimalOutdoorWindow.rationale}
               </p>
             </div>
 
-            <div className="bg-slate-900/60 border border-slate-700/50 rounded-2xl p-5 flex flex-col justify-between">
+            <div className="bg-[#11151C] border border-white/[0.07] rounded-2xl p-5 flex flex-col justify-between">
               <div>
-                <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
+                <span className="text-[10px] uppercase font-semibold tracking-wider text-slate-400">
                   Predicted PM2.5 Inhaled Dose
                 </span>
-                <div className="text-2xl font-black text-sky-400 mt-1">
-                  {routinePlan.totalExposureScore} µg·h
+                <div className="text-2xl font-mono tabular-nums font-bold text-sky-400 mt-1.5">
+                  {routinePlan.totalExposureScore} <span className="text-xs font-normal text-slate-400">µg·h</span>
                 </div>
               </div>
-              <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+              <p className="text-xs text-slate-400 mt-2.5 leading-relaxed">
                 Avoiding morning inversion peaks reduces pulmonary particulate intake by ~42%.
               </p>
             </div>
 
-            <div className="bg-slate-900/60 border border-slate-700/50 rounded-2xl p-5 flex flex-col justify-between">
+            <div className="bg-[#11151C] border border-white/[0.07] rounded-2xl p-5 flex flex-col justify-between">
               <div>
-                <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
+                <span className="text-[10px] uppercase font-semibold tracking-wider text-slate-400">
                   Estimated Carbon Abatement
                 </span>
-                <div className="text-2xl font-black text-emerald-400 mt-1">
-                  {routinePlan.carbonOffsetKg} kg CO₂
+                <div className="text-2xl font-mono tabular-nums font-bold text-emerald-400 mt-1.5">
+                  {routinePlan.carbonOffsetKg} <span className="text-xs font-normal text-slate-400">kg CO₂</span>
                 </div>
               </div>
-              <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+              <p className="text-xs text-slate-400 mt-2.5 leading-relaxed">
                 Achieved by consolidating errands and shifting peak motorized transit trips.
               </p>
             </div>
@@ -184,14 +186,15 @@ export const DailyRoutineOptimizer = memo(function DailyRoutineOptimizer() {
           />
 
           {/* Actionable General Guidance */}
-          <div className="bg-slate-900/60 border border-slate-700/50 rounded-3xl p-6">
-            <h3 className="text-base font-bold text-white flex items-center gap-2 mb-3">
-              <span aria-hidden="true">💡</span> Expert Smog Defense Directives
+          <div className="bg-[#11151C] border border-white/[0.07] rounded-2xl p-5 sm:p-6">
+            <h3 className="text-sm font-semibold text-white flex items-center gap-2 mb-3">
+              <Lightbulb className="w-4 h-4 text-amber-400" strokeWidth={1.5} aria-hidden="true" />
+              <span>Expert Smog Defense Directives</span>
             </h3>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-300">
               {routinePlan.generalAdvice.map((advice, i) => (
-                <li key={i} className="flex items-start gap-2 bg-slate-800/40 p-3 rounded-xl border border-slate-700/30">
-                  <span className="text-emerald-400 font-bold" aria-hidden="true">✔</span>
+                <li key={i} className="flex items-start gap-2.5 bg-[#171C26]/70 p-3 rounded-xl border border-white/[0.06]">
+                  <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" strokeWidth={2} aria-hidden="true" />
                   <span>{advice}</span>
                 </li>
               ))}
