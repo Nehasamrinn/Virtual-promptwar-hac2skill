@@ -16,7 +16,7 @@ interface SparklineProps {
 
 export const Sparkline = memo(function Sparkline({
   values,
-  color = '#10b981',
+  color = '#059669',
   width = 160,
   height = 36,
   label = 'Trend sparkline',
@@ -60,14 +60,14 @@ export const Sparkline = memo(function Sparkline({
       >
         <defs>
           <linearGradient id={gradId} x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor={color} stopOpacity="0.24" />
+            <stop offset="0%" stopColor={color} stopOpacity="0.20" />
             <stop offset="100%" stopColor={color} stopOpacity="0.0" />
           </linearGradient>
         </defs>
 
         {/* Subtle min/max reference rails */}
-        <line x1={0} y1={4} x2={width} y2={4} stroke="rgba(255,255,255,0.06)" strokeWidth={1} strokeDasharray="2 3" />
-        <line x1={0} y1={height - 4} x2={width} y2={height - 4} stroke="rgba(255,255,255,0.06)" strokeWidth={1} strokeDasharray="2 3" />
+        <line x1={0} y1={4} x2={width} y2={4} stroke="rgba(15,23,42,0.08)" strokeWidth={1} strokeDasharray="2 3" />
+        <line x1={0} y1={height - 4} x2={width} y2={height - 4} stroke="rgba(15,23,42,0.08)" strokeWidth={1} strokeDasharray="2 3" />
 
         {/* Area fill */}
         <path d={areaPath} fill={`url(#${gradId})`} />

@@ -1,6 +1,6 @@
 // ============================================================
 // src/components/Transit/TransitPlanner.tsx
-// Multi-modal route exposure calculator & Dijkstra clean-corridor pathfinder
+// Multi-modal route exposure calculator & Dijkstra pathfinder (Light Mode)
 // Per PROBLEM_ALIGNMENT.md §1.3 & CODING_CONVENTIONS.md §4
 // ============================================================
 
@@ -27,13 +27,13 @@ export const TransitPlanner = memo(function TransitPlanner() {
   return (
     <section aria-label="Low-Emission Commute & Transit Planner" className="flex flex-col gap-6 fade-in">
       {/* Route Pathfinder Selector */}
-      <div className="bg-[#11151C] border border-white/[0.07] rounded-2xl p-5 sm:p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] flex flex-col gap-5">
+      <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] flex flex-col gap-5">
         <div>
-          <h2 className="text-lg font-semibold text-white flex items-center gap-2">
-            <TrainFront className="w-4 h-4 text-emerald-400" strokeWidth={1.5} aria-hidden="true" />
+          <h2 className="text-lg font-semibold text-slate-900 flex items-center gap-2">
+            <TrainFront className="w-4 h-4 text-emerald-600" strokeWidth={1.5} aria-hidden="true" />
             <span>Low-Exposure Commute &amp; Transit Path Optimizer</span>
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Dijkstra-powered algorithm identifying subterranean and clean-air corridors to bypass surface smog hotspots.
           </p>
         </div>
@@ -41,7 +41,7 @@ export const TransitPlanner = memo(function TransitPlanner() {
         {/* Origin / Destination Waypoints */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="origin-select" className="text-xs font-medium text-slate-300">
+            <label htmlFor="origin-select" className="text-xs font-medium text-slate-700">
               Commute Origin Waypoint:
             </label>
             <div className="relative">
@@ -49,10 +49,10 @@ export const TransitPlanner = memo(function TransitPlanner() {
                 id="origin-select"
                 value={originId}
                 onChange={(e) => setOrigin(e.target.value)}
-                className="w-full appearance-none bg-[#171C26] border border-white/[0.08] rounded-xl px-3.5 py-2.5 pr-9 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+                className="w-full appearance-none bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 pr-9 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 cursor-pointer"
               >
                 {nodes.map((node) => (
-                  <option key={node.id} value={node.id} className="bg-[#11151C]">
+                  <option key={node.id} value={node.id}>
                     {node.name} {node.isCleanCorridor ? '(Clean Corridor)' : ''}
                   </option>
                 ))}
@@ -62,7 +62,7 @@ export const TransitPlanner = memo(function TransitPlanner() {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="destination-select" className="text-xs font-medium text-slate-300">
+            <label htmlFor="destination-select" className="text-xs font-medium text-slate-700">
               Destination Waypoint:
             </label>
             <div className="relative">
@@ -70,10 +70,10 @@ export const TransitPlanner = memo(function TransitPlanner() {
                 id="destination-select"
                 value={destinationId}
                 onChange={(e) => setDestination(e.target.value)}
-                className="w-full appearance-none bg-[#171C26] border border-white/[0.08] rounded-xl px-3.5 py-2.5 pr-9 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+                className="w-full appearance-none bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 pr-9 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 cursor-pointer"
               >
                 {nodes.map((node) => (
-                  <option key={node.id} value={node.id} className="bg-[#11151C]">
+                  <option key={node.id} value={node.id}>
                     {node.name}
                   </option>
                 ))}
@@ -85,13 +85,13 @@ export const TransitPlanner = memo(function TransitPlanner() {
 
         {/* Lowest Exposure Path Breadcrumbs */}
         {lowestExposureResult && (
-          <div className="bg-[#090B0F]/60 border border-white/[0.06] rounded-xl p-4 flex flex-col gap-3">
+          <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-4 flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider">
+              <span className="text-xs font-mono font-semibold text-emerald-700 uppercase tracking-wider">
                 Optimal Clean-Air Trajectory (Exposure Cost: {lowestExposureResult.totalExposure})
               </span>
-              <span className="text-xs text-slate-400">
-                Distance: <strong className="font-mono tabular-nums text-white">{routeDistanceKm} km</strong>
+              <span className="text-xs text-slate-500">
+                Distance: <strong className="font-mono tabular-nums text-slate-900">{routeDistanceKm} km</strong>
               </span>
             </div>
 
@@ -102,10 +102,10 @@ export const TransitPlanner = memo(function TransitPlanner() {
                     <span
                       className={`px-3 py-1.5 rounded-lg font-medium border flex items-center gap-1.5 ${
                         n.isMetro
-                          ? 'bg-sky-500/10 text-sky-300 border-sky-500/25'
+                          ? 'bg-sky-50 text-sky-800 border-sky-200'
                           : n.isCleanCorridor
-                          ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25'
-                          : 'bg-[#171C26] text-slate-200 border-white/[0.08]'
+                          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                          : 'bg-white text-slate-700 border-slate-200'
                       }`}
                     >
                       {n.isMetro ? (
@@ -118,7 +118,7 @@ export const TransitPlanner = memo(function TransitPlanner() {
                       <span>{n.name}</span>
                     </span>
                     {idx < pathNodes.length - 1 && (
-                      <ArrowRight className="w-3.5 h-3.5 text-slate-600 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                      <ArrowRight className="w-3.5 h-3.5 text-slate-400 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                     )}
                   </li>
                 ))}
@@ -129,19 +129,19 @@ export const TransitPlanner = memo(function TransitPlanner() {
       </div>
 
       {/* Multi-Modal Comparison Table */}
-      <div className="bg-[#11151C] border border-white/[0.07] rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+      <div className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 flex flex-col gap-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h3 className="text-base font-semibold text-white flex items-center gap-2">
-              <Scale className="w-4 h-4 text-emerald-400" strokeWidth={1.5} aria-hidden="true" />
+            <h3 className="text-base font-semibold text-slate-900 flex items-center gap-2">
+              <Scale className="w-4 h-4 text-emerald-600" strokeWidth={1.5} aria-hidden="true" />
               <span>Multi-Modal Exposure &amp; Carbon Comparison</span>
             </h3>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Evaluated against current ambient air quality in {selectedZone.zoneName} (<span className="font-mono tabular-nums">AQI {selectedZone.aqi}</span>)
+            <p className="text-xs text-slate-500 mt-0.5">
+              Evaluated against current ambient air quality in {selectedZone.zoneName} (<span className="font-mono tabular-nums text-slate-700">AQI {selectedZone.aqi}</span>)
             </p>
           </div>
-          <span className="text-xs text-slate-400">
-            Trip Length: <strong className="font-mono tabular-nums text-slate-200">{routeDistanceKm} km</strong>
+          <span className="text-xs text-slate-500">
+            Trip Length: <strong className="font-mono tabular-nums text-slate-900">{routeDistanceKm} km</strong>
           </span>
         </div>
 

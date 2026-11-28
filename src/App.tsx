@@ -1,6 +1,6 @@
 // ============================================================
 // src/App.tsx
-// Thin AppShell Router and Layout Orchestrator
+// Thin AppShell Router and Layout Orchestrator (Clean Light Mode)
 // Per ARCHITECTURE_PATTERNS.md §2.1 & ACCESSIBILITY.md §2
 // ============================================================
 
@@ -20,7 +20,7 @@ const AppShell = memo(function AppShell() {
 
   return (
     <div
-      className={`min-h-screen bg-[#090B0F] text-slate-100 flex flex-col justify-between ${
+      className={`min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col justify-between ${
         accessibilityMode === 'high-contrast' ? 'contrast-125' : ''
       } ${accessibilityMode === 'reduced-motion' ? '[&_*]:!transition-none [&_*]:!animate-none' : ''}`}
     >
@@ -48,19 +48,19 @@ const AppShell = memo(function AppShell() {
       {/* 4. Footer Landmark */}
       <footer
         aria-label="Application footer"
-        className="border-t border-white/[0.07] bg-[#090B0F] py-5 text-xs text-slate-500"
+        className="border-t border-slate-200 bg-white py-5 text-xs text-slate-500"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="font-semibold text-slate-300">Hawa AI</span>
-            <span className="text-slate-700" aria-hidden="true">/</span>
+            <span className="font-semibold text-slate-800">Hawa AI</span>
+            <span className="text-slate-300" aria-hidden="true">/</span>
             <span>WCAG 2.2 Level AA</span>
-            <span className="text-slate-700" aria-hidden="true">/</span>
+            <span className="text-slate-300" aria-hidden="true">/</span>
             <span>EPA Breakpoints Standardized</span>
           </div>
           <div className="flex flex-wrap items-center gap-2.5 text-slate-500">
             <span className="font-mono text-[11px]">Gemini 3.1 Flash Lite</span>
-            <span className="text-slate-700" aria-hidden="true">/</span>
+            <span className="text-slate-300" aria-hidden="true">/</span>
             <span>Zero-Trust Architecture</span>
           </div>
         </div>
